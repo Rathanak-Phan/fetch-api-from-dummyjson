@@ -1,40 +1,34 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import axios from 'axios';
 
 function App() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
+
+  async function getProducts () {
+    try {
+      const response = await axios.get('https://dummyjson.com/products');
+
+      console.log(response);
+
+      setProducts(response.data.products);
+    } catch (error) {
+      setError(error);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   useEffect(() => {
-    async function getProducts() {
-      try {
-        const response = await fetch('https://dummyjson.com/products');
-
-        if (!response.ok) {
-          throw Error("Can't fetch products");
-        }
-
-        const data = await response.json();
-        
-        return setProducts(data.products);
-      } catch(error) {
-        console.error(error);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-
     getProducts();
   }, [])
-
-  console.log(loading);
 
   if (loading) {
     return (
       <div className='w-screen h-screen flex justify-center items-center'>
-        <h2>Loading....products</h2>
+        <h2>Loading....</h2>
       </div>
     )
   }
@@ -43,6 +37,7 @@ function App() {
     return (
       <div className='w-screen h-screen flex justify-center items-center'>
         <h2>Error fetching products</h2>
+        {error}
       </div>
     )
   }

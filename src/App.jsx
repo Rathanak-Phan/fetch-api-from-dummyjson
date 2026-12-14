@@ -1,14 +1,20 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
+import Header from './components/Header'
+import Home from './page/Home'
 
 function App() {
 
 
   return (
-    <div>
-      <h2 className='text-center my-10 text-5xl'>Fetch products</h2>
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path='/' element={<Home />}/>
+      </Routes>
 
 
-    </div>
+    </BrowserRouter>
   )
 }
 

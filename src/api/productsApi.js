@@ -1,15 +1,8 @@
-import axios from "axios";
+import api from "./axois";
 
-
-async function fetchProduct(limit = 10, skip = 0) {
-    const response = await axios.get('/products', {
-        params: {
-            limit,
-            skip
-        }
-    });
+export async function fetchProducts() {
+    const response = await api.get('/products');
 
     return response.data;
 }
 
-export default fetchProduct;

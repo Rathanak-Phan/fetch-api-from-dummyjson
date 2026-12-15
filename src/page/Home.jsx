@@ -41,7 +41,7 @@ function Home() {
           </div>
 
           {/* Products grid card */}
-          <div className='grid grid-cols-4 gap-4'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'>
             {products.map((item) => (
               <div key={item.id} className='h-96 bg-gray-50 rounded-md border-2 border-gray-300 p-2'>
                 <div className='w-full h-6/10 flex justify-center'>

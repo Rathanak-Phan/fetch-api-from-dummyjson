@@ -11,7 +11,7 @@ function Header() {
                 <h2>Shopline</h2>
             </div>
 
-            <nav>
+            <nav className='md:block hidden'>
                 <ul className='flex gap-10'>
                     <li>Home</li>
                     <li className='text-gray-400'>Thoughtful finds for everyday life</li>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
-import { fetchProducts } from '../api/productsApi';
+import { fetchProducts, fetchSearchProducts } from '../api/productsApi';
 
 function Home() {
   const [products, setProducts] = useState([]);
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function getProducts() {
@@ -10,12 +12,34 @@ function Home() {
         const data = await fetchProducts();
         setProducts(data.products);
       } catch (err) {
-        console.error(err);
+        console.error('Error get all: ', err);
+      } finally {
+        setLoading(false);
       }
     }
 
     getProducts();
   }, []);
+
+  console.log(search);
+
+  useEffect(() => {
+    async function getSearchProducts() {
+      try {
+        setLoading(true);
+        
+        const data = await fetchSearchProducts(search);
+
+        setProducts(data.products);
+      } catch(err) {
+        console.error('Error search: ', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    getSearchProducts();
+  }, [search]);
 
 
   return (
@@ -37,23 +61,39 @@ function Home() {
 
           {/* Search bar */}
           <div className='w-full bg-gray-50 h-16 my-10 rounded-md border-2 border-gray-300 p-2.5'>
-            <input type="text" className='border-2 border-gray-300 h-full w-2/5 px-5' placeholder='Search products'/>
+            <input 
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              type="text" 
+              className='border-2 border-gray-300 h-full w-2/5 px-5' 
+              placeholder='Search products'/>
           </div>
 
           {/* Products grid card */}
-          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'>
-            {products.map((item) => (
-              <div key={item.id} className='h-96 bg-gray-50 rounded-md border-2 border-gray-300 p-2'>
-                <div className='w-full h-6/10 flex justify-center'>
-                  <img className='h-full' src={item.thumbnail} alt="" />
-                </div>
+          {loading? (
+            <p>Loading...products</p>
+          ) : products.length > 0 ? (
+            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'>
+              {products.map((item) => (
+                <div key={item.id} className='h-96 bg-gray-50 rounded-md border-2 border-gray-300 p-2'>
+                  <div className='w-full h-6/10 flex justify-center'>
+                    <img className='h-full' src={item.thumbnail} alt="" />
+                  </div>
 
-                <div className='w-full h-4/10'>
-                  <p>{item.title}</p>
+                  <div className='w-full h-4/10'>
+                    <p>{item.title}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div>
+              <p>Try with other keyword</p>
+            </div>
+          )}
+
+
+          
         </div>
       </div>
     </div>

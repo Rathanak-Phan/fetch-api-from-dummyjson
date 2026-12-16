@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { fetchProducts, fetchSearchProducts } from '../api/productsApi';
+import { fetchCategories, fetchProducts, fetchSearchProducts } from '../api/productsApi';
 
 function Home() {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('');
 
   useEffect(() => {
     async function getProducts() {
@@ -41,6 +43,21 @@ function Home() {
     getSearchProducts();
   }, [search]);
 
+  useEffect(() => {
+    async function getCategories() {
+      try {
+        const data = await fetchCategories();
+
+        setCategories(data);
+      } catch (err) {
+        console.error('Error get categories: ', err);
+      }
+    }
+
+    getCategories();
+  }, []);
+
+  console.log('=>', selectedCategory);
 
   return (
     <div className='w-full flex justify-center items-center bg-gray-200 py-20'>
@@ -60,13 +77,27 @@ function Home() {
           </div>
 
           {/* Search bar */}
-          <div className='w-full bg-gray-50 h-16 my-10 rounded-md border-2 border-gray-300 p-2.5'>
+          <div className='w-full flex justify-between bg-gray-50 h-16 my-10 rounded-md border-2 border-gray-300 p-2.5'>
             <input 
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               type="text" 
               className='border-2 border-gray-300 h-full w-2/5 px-5' 
               placeholder='Search products'/>
+
+            <select 
+              name="" 
+              id=""
+              value={selectedCategory}
+              onChange={(event) => {setSelectedCategory(event.target.value)}}
+              className='border-2 border-gray-300 h-full w-1/5 px-5'>
+              <option value="" disabled selected>All categories</option>
+              {categories.map((category) => (
+                <option value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Products grid card */}

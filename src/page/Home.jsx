@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fetchCategories, fetchProducts, fetchSearchProducts } from '../api/productsApi';
+import { fetchCategories, fetchProductByCategory, fetchProducts, fetchSearchProducts } from '../api/productsApi';
 
 function Home() {
   const [products, setProducts] = useState([]);
@@ -23,10 +23,12 @@ function Home() {
     getProducts();
   }, []);
 
-  console.log(search);
-
   useEffect(() => {
     async function getSearchProducts() {
+      if (!search.trim()) {
+        return;
+      }
+
       try {
         setLoading(true);
         
@@ -57,7 +59,24 @@ function Home() {
     getCategories();
   }, []);
 
-  console.log('=>', selectedCategory);
+  useEffect(() => {
+    async function getProductByCategory() {
+      if (!selectedCategory.trim()) return;
+
+      try {
+        setLoading(true);
+        const data = await fetchProductByCategory(selectedCategory);
+
+        setProducts(data.products);
+      } catch (err) {
+        console.error('Error get product by category: ', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    getProductByCategory();
+  }, [selectedCategory]);
 
   return (
     <div className='w-full flex justify-center items-center bg-gray-200 py-20'>

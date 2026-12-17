@@ -1,4 +1,3 @@
-import { data } from "react-router-dom";
 import api from "./axois";
 
 export async function fetchProducts(limit = 7, skip = 0) {
@@ -12,7 +11,7 @@ export async function fetchProducts(limit = 7, skip = 0) {
     return response.data;
 }
 
-export async function fetchSearchProducts(query, limit = 4, skip = 0) {
+export async function fetchSearchProducts(query, limit = 2, skip = 0) {
     const response = await api.get('/products/search', {
         params: {
             q: query,
@@ -26,6 +25,17 @@ export async function fetchSearchProducts(query, limit = 4, skip = 0) {
 
 export async function fetchCategories() {
     const response = await api.get('/products/category-list');
+
+    return response.data;
+}
+
+export async function fetchProductByCategory(category, limit = 3, skip = 0) {
+    const response = await api.get(`/products/category/${category}`, {
+        params: {
+            limit,
+            skip
+        }
+    });
 
     return response.data;
 }

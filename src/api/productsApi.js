@@ -1,4 +1,4 @@
-import api from "./axois";
+import api from "./axios";
 
 export async function fetchProducts(limit = 7, skip = 0) {
     const response = await api.get('/products', {
@@ -36,6 +36,12 @@ export async function fetchProductByCategory(category, limit = 3, skip = 0) {
             skip
         }
     });
+
+    return response.data;
+}
+
+export async function fetchProductById(id) {
+    const response = await api.get(`/products/${id}`);
 
     return response.data;
 }

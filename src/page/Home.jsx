@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { fetchCategories, fetchProductByCategory, fetchProducts, fetchSearchProducts } from '../api/productsApi';
 import { Link } from 'react-router-dom';
 
-function Home() {
+function Home({AddToCart}) {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
@@ -126,15 +126,18 @@ function Home() {
           ) : products.length > 0 ? (
             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4'>
               {products.map((item) => (
-                <Link to={`/product/${item.id}`} key={item.id} className='h-96 bg-gray-50 rounded-md border-2 border-gray-300 p-2'>
+                <div key={item.id} className='h-96 bg-gray-50 rounded-md border-2 border-gray-300 p-2'>
                   <div className='w-full h-6/10 flex justify-center'>
                     <img className='h-full' src={item.thumbnail} alt="" />
                   </div>
 
                   <div className='w-full h-4/10'>
                     <p>{item.title}</p>
+
+                    <Link to={`/product/${item.id}`}>Views</Link>
+                    <Link onClick={() => AddToCart(item)}>Add</Link>
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           ) : (
